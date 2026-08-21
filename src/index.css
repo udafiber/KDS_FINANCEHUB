@@ -1,0 +1,269 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Minimalist iOS-like Colors */
+  --color-primary: #0F172A; /* Slate 900 */
+  --color-primary-variant: #1E293B;
+  --color-primary-container: #F1F5F9;
+  --color-on-primary-container: #0F172A;
+  
+  --color-secondary: #3B82F6; /* Blue 500 */
+  --color-secondary-container: #EFF6FF;
+  --color-on-secondary-container: #1D4ED8;
+
+  --color-tertiary: #10B981; /* Emerald */
+  
+  --color-error: #EF4444;
+  --color-error-container: #FEF2F2;
+
+  /* Backgrounds (Clean Solid) */
+  --color-surface: #FFFFFF;
+  --color-surface-container: #F8FAFC;
+  --color-surface-container-low: #F1F5F9;
+  --color-surface-container-lowest: #F9FAFB; /* Main app bg */
+  
+  --color-on-surface: #020617;
+  --color-on-surface-variant: #64748B;
+  --color-outline: #E2E8F0;
+  --color-outline-variant: #F1F5F9;
+
+  /* Typography */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  
+  /* Shadows - Very subtle */
+  --shadow-level-1: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.02);
+  --shadow-level-2: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.025);
+  --shadow-level-3: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.025);
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: #E2E8F0; /* Outside container */
+  color: var(--color-on-surface);
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+/* Mobile Emulation Container */
+#root {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  background-color: var(--color-surface-container-lowest);
+  position: relative;
+  box-shadow: var(--shadow-level-3);
+  overflow-x: hidden;
+}
+
+/* Typography Classes */
+.headline-lg { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+.headline-md { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+.headline-sm { font-size: 16px; font-weight: 600; }
+.body-md { font-size: 15px; font-weight: 400; line-height: 1.5; color: var(--color-on-surface-variant); }
+.body-sm { font-size: 14px; font-weight: 400; line-height: 1.5; color: var(--color-on-surface-variant); }
+.label-caps { font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-on-surface-variant); }
+.numeric-display { font-variant-numeric: tabular-nums; font-weight: 600; letter-spacing: -0.01em; }
+
+/* Utilities */
+.p-md { padding: var(--spacing-md); }
+.p-lg { padding: var(--spacing-lg); }
+.m-md { margin: var(--spacing-md); }
+.mt-sm { margin-top: var(--spacing-sm); }
+.mt-md { margin-top: var(--spacing-md); }
+.mb-xs { margin-bottom: var(--spacing-xs); }
+.mb-sm { margin-bottom: var(--spacing-sm); }
+.mb-md { margin-bottom: var(--spacing-md); }
+
+.flex { display: flex; }
+.flex-col { display: flex; flex-direction: column; }
+.justify-between { justify-content: space-between; }
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.items-end { align-items: flex-end; }
+.gap-xs { gap: var(--spacing-xs); }
+.gap-sm { gap: var(--spacing-sm); }
+.gap-md { gap: var(--spacing-md); }
+.gap-lg { gap: var(--spacing-lg); }
+
+.text-primary { color: var(--color-primary); }
+.text-secondary { color: var(--color-secondary); }
+.text-error { color: var(--color-error); }
+
+/* Components */
+.card {
+  background: var(--color-surface);
+  border-radius: 16px;
+  padding: var(--spacing-md);
+  box-shadow: var(--shadow-level-1);
+  border: 1px solid var(--color-outline);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:active {
+  transform: scale(0.98);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-family: var(--font-family);
+  font-weight: 500;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: white;
+  box-shadow: var(--shadow-level-1);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-variant);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-primary);
+  border: 1px solid var(--color-outline);
+}
+
+.btn-outline:hover {
+  background: var(--color-surface-container);
+}
+
+.input-field {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--color-outline);
+  background-color: var(--color-surface);
+  font-family: var(--font-family);
+  font-size: 15px;
+  color: var(--color-on-surface);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-container);
+}
+
+.input-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-on-surface-variant);
+  margin-bottom: 6px;
+}
+
+/* Specific elements */
+.app-header {
+  padding: 20px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--color-surface-container-lowest);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 20px; /* Circle */
+  background-color: var(--color-primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.fab {
+  position: fixed;
+  bottom: 84px;
+  right: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 28px; /* Circle */
+  background-color: var(--color-primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-level-2);
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 100;
+}
+
+.fab:hover {
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: var(--shadow-level-3);
+}
+
+.fab:active {
+  transform: scale(0.95);
+}
+
+.progress-container {
+  width: 100%;
+  height: 6px;
+  background-color: var(--color-surface-container-low);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--color-primary);
+  border-radius: 3px;
+  transition: width 0.5s ease;
+}
+
+.progress-fill.warning {
+  background-color: #F59E0B;
+}
+
+.progress-fill.danger {
+  background-color: var(--color-error);
+}
+ 
+/* Debt Icon Animations */
+@keyframes pulse-color {
+  0% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.1); filter: brightness(1.2); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+.animate-icon-pulse {
+  animation: pulse-color 2s infinite ease-in-out;
+}
